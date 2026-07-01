@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IF規約検定会 受検前チェック</title>
+<style>
+  :root { --bd:#d0d7de; --bg:#f6f8fa; --ac:#0969da; --ok:#1a7f37; --ng:#cf222e; }
+  * { box-sizing: border-box; }
+  /* キャプチャ（ナビサイト）の現代的な日本語ゴシックに合わせたフォント。オフライン前提のため端末のフォントを優先順で指定（CDN不可） */
+  body { font-family: "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Segoe UI", "Meiryo", system-ui, sans-serif; margin:0; background:var(--bg); color:#1f2328; line-height:1.6; }
+  header { background:#24292f; color:#fff; padding:12px 20px; }
+  header h1 { font-size:18px; margin:0; }
+  header .who { font-size:13px; opacity:.85; margin-top:2px; }
+  main { max-width:920px; margin:0 auto; padding:20px; }
+  section { display:none; position:relative; background:#fff; border:1px solid var(--bd); border-radius:8px; padding:20px; margin-bottom:16px; }
+  section.active { display:block; }
+  h2 { font-size:18px; margin:0 0 14px; border-bottom:1px solid var(--bd); padding-bottom:8px; }
+  h3 { font-size:15px; margin:18px 0 6px; }
+  label { font-weight:600; display:block; margin:10px 0 4px; }
+  input[type=text], input[type=password], textarea, select {
+    width:100%; padding:8px; border:1px solid var(--bd); border-radius:6px; font:inherit; }
+  textarea { min-height:60px; resize:vertical; }
+  #background { min-height:120px; }   /* 申請の背景: 他3項目より大きめの枠 */
+  .check-line { display:flex; align-items:center; gap:6px; font-weight:400; font-size:13px; margin:8px 0; }   /* 世界初機能: 小さめのチェックボックス行 */
+  .check-line input[type=checkbox] { width:auto; margin:0; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; }
+  .row > div { flex:1; min-width:140px; }
+  button { font:inherit; padding:8px 16px; border-radius:6px; border:1px solid var(--bd); background:#f6f8fa; cursor:pointer; }
+  button.primary { background:var(--ac); color:#fff; border-color:var(--ac); }
+  button.danger { color:var(--ng); }
+  button:hover { filter:brightness(0.97); }
+  table { width:100%; border-collapse:collapse; margin:8px 0; }
+  th, td { border:1px solid var(--bd); padding:6px 8px; text-align:left; font-size:14px; vertical-align:top; }
+  th { background:var(--bg); }
+  .matrix th, .matrix td { text-align:center; padding:2px 8px; line-height:1.3; }   /* 行を詰める */
+  .matrix th { white-space:nowrap; }                                /* 変更内容の見出しを1行で表示（バラバラな折り返しを防ぐ） */
+  .matrix td.name { text-align:left; white-space:nowrap; font-weight:600; }
+  .qcard { border:1px solid var(--bd); border-radius:6px; padding:16px 18px; margin-bottom:16px; }
+  .qcard .qtitle { font-weight:700; margin-bottom:8px; }
+  .qcard .note { font-size:13px; color:#57606a; margin:-4px 0 8px; }
+  .field { margin:10px 0; }
+  .field.hidden { display:none; }
+  .field input[type=text], .field input[type=password], .field select { max-width:480px; }
+  .field textarea { width:100%; }
+  .field input[type=text], .field textarea { font-size:13px; }   /* 自由記述は少し小さめ */
+  .ymd { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .ymd select, .ymd input[type=text] { width:auto; min-width:64px; max-width:120px; }
+  .field.inline { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }   /* ラベルの右に入力欄 */
+  .field.inline label { margin:0; white-space:nowrap; }
+  .field.inline input[type=text] { flex:0 1 320px; }
+  .field.inline.hidden { display:none; }   /* 条件表示でインライン欄も確実に隠す */
+  .opts label { font-weight:400; display:inline-flex; align-items:center; gap:4px; margin:2px 14px 2px 0; }
+  .block { border-left:3px solid var(--ac); background:#f6f8fa; border-radius:0 6px 6px 0; padding:8px 12px; margin:10px 0; }
+  .block-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
+  .block-head .rule-label { font-weight:600; color:#1f2328; }
+  .q-alert { background:#fff8c5; border:1px solid #d4a72c; color:#6b4e00; border-radius:6px; padding:6px 10px; font-size:13px; margin-top:10px; }
+  .q-alert.hidden { display:none; }
+  .muted { color:#57606a; font-size:13px; }
+  .result-status { font-size:28px; font-weight:800; padding:12px; border-radius:8px; text-align:center; }
+  .result-status.ok { background:#dafbe1; color:var(--ok); }
+  .result-status.ng { background:#ffebe9; color:var(--ng); }
+  .ng-list li { color:var(--ng); }
+  .pill { display:inline-block; background:var(--bg); border:1px solid var(--bd); border-radius:12px; padding:1px 10px; font-size:12px; margin:2px; }
+  .bar { display:flex; gap:8px; margin-top:16px; flex-wrap:wrap; }
+  .info { background:#ddf4ff; border:1px solid #b6e3ff; border-radius:6px; padding:8px 12px; font-size:13px; margin:8px 0; }
+  .err { color:var(--ng); font-size:13px; }
+  .rule-violation { background:#fff4f4; border:1px solid #ffc9c9; border-radius:6px; padding:10px 12px; margin:12px 0; }
+  .rule-violation.hidden { display:none; }
+  .rule-violation ul { margin:6px 0 0; padding-left:20px; }
+  .rule-violation li { color:var(--ng); font-size:13px; margin:3px 0; }
+  .btn-back { position:absolute; top:18px; left:-72px; padding:4px 10px; font-size:13px; white-space:nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>IF規約検定会 受検前チェック</h1>
+  <div class="who" id="who"></div>
+</header>
+<main>
+
+  <!-- 1. 申請概要 -->
+  <section id="screen-applicant" class="active">
+    <h2>1. 申請概要の入力</h2>
+    <label for="applicant">申請者名 <span class="err">*</span></label>
+    <input type="text" id="applicant" placeholder="例: 山田太郎" autocomplete="off">
+    <label for="model">機種/Varient名 <span class="err">*</span></label>
+    <input type="text" id="model" placeholder="例: 3AC FHEV" autocomplete="off">
+    <label for="feature">機能名 <span class="err">*</span></label>
+    <input type="text" id="feature" placeholder="例: ××制御" autocomplete="off">
+    <label class="check-line"><input type="checkbox" id="world-first"> 世界初機能の場合は✓してください。</label>
+    <div class="err" id="world-first-note" style="display:none;">SharePointで申請フォームを作成する際に、検定方式は対面検証を選択してください。</div>
+    <label for="background">申請の背景 <span class="err">*</span></label>
+    <textarea id="background" placeholder="例: ××制御にて新たに△△スイッチが追加される。このスイッチが押されたことをNAVI画面へ表示する必要があるため、対象IF規約にNAVIを受信追加して申請。"></textarea>
+    <div class="err" id="applicant-err"></div>
+    <div class="bar"><button class="primary" id="btn-start">開始する</button></div>
+  </section>
+
+  <!-- 2. 規約登録 + マトリックス -->
+  <section id="screen-rules">
+    <button class="btn-back" id="btn-back-2">← 戻る</button>
+    <h2>2. 検定対象規約の登録と変更内容の選択</h2>
+    <h3>検定対象規約をExcelから取り込んでください</h3>
+    <div class="info">Signal / PDU / Frame規約を取り込むと、規約名・Versionを自動抽出します。（複数選択可）<br>AHEAD規約の場合はSystem Networkからエクスポートした規約一覧Excel（.xlsx）を取り込んでください。</div>
+    <input type="file" id="xlsx-input" accept=".xlsx" multiple hidden>
+    <div style="margin:8px 0;">
+      <button type="button" class="primary" id="xlsx-btn" style="padding:5px 12px; font-size:13px;">Excelファイルを選択</button>
+      <button type="button" class="danger" id="xlsx-clear" style="padding:5px 12px; font-size:13px;">取込内容をクリア</button>
+    </div>
+    <div class="err" id="xlsx-err"></div>
+    <div id="xlsx-status" class="muted" style="margin-top:6px;"></div>
+    <div class="err" id="rule-err"></div>
+
+    <h3>各規約への変更内容を選択してください（複数選択可）</h3>
+    <div id="matrix-area"><p class="muted">まだ規約が登録されていません。</p></div>
+
+    <div id="rule-violation" class="rule-violation hidden">
+      <div class="rv-msg"></div>
+      <div class="bar">
+        <button class="primary" id="btn-fix-selection">変更内容を修正する</button>
+        <button class="danger" id="btn-proceed-anyway">このまま次に進む</button>
+      </div>
+    </div>
+    <div class="bar">
+      <button id="btn-back-applicant">戻る</button>
+      <button class="primary" id="btn-to-questions">質問へ進む</button>
+    </div>
+  </section>
+
+  <!-- 3. 質問 -->
+  <section id="screen-questions">
+    <button class="btn-back" id="btn-back-3">← 戻る</button>
+    <h2>3. 確認項目への回答</h2>
+    <div id="questions-container"></div>
+    <div class="bar">
+      <button id="btn-back-rules">戻る</button>
+      <button class="primary" id="btn-judge">判定する</button>
+    </div>
+  </section>
+
+  <!-- 4. 結果 -->
+  <section id="screen-result">
+    <button class="btn-back" id="btn-back-4">← 戻る</button>
+    <h2>4. 判定結果</h2>
+    <div class="result-status" id="result-status"></div>
+    <table>
+      <tr><th style="width:140px;">申請者</th><td id="res-applicant"></td></tr>
+      <tr><th>機種/Varient名</th><td id="res-model"></td></tr>
+      <tr><th>機能名</th><td id="res-feature"></td></tr>
+      <tr><th>世界初機能</th><td id="res-worldfirst"></td></tr>
+      <tr><th>申請の背景</th><td id="res-background" style="white-space:pre-wrap;"></td></tr>
+      <tr><th>申請日時</th><td id="res-date"></td></tr>
+    </table>
+    <div id="res-ng-area"></div>
+    <div class="bar">
+      <button id="btn-fix">回答を修正する</button>
+      <button id="btn-download">結果をJSONで保存</button>
+      <button class="primary" id="btn-restart">最初に戻る</button>
+    </div>
+  </section>
+
+</main>
+
+<script type="application/json" id="checklist-data">
+{
+  "questions": {
+    "Q1": {
+      "text": "システムコンセプト検証、設計構想書検証、アーキテクチャ検証、室課内検証のいずれかが完了・承認されていますか",
+      "format": {
+        "fields": [
+          { "label": "完了した検証会", "type": "multi_select", "options": ["システムコンセプト検証", "設計構想書検証", "アーキテクチャ検証", "室課内検証"] },
+          { "label": "完了年月日", "type": "year_month_day" },
+          { "label": "証跡", "type": "image_upload" }
+        ]
+      }
+    },
+    "Q2": {
+      "text": "送受信に関わるユニット/アプリ担当者と、対象Signal/PDU/Frame規約に関する合意は取れていますか",
+      "format": {
+        "type": "repeatable",
+        "note": "整合先ごとに繰り返し入力",
+        "fields": [
+          { "label": "整合先", "type": "free_text", "inline": true },
+          { "label": "担当者（敬称略）", "type": "free_text", "inline": true },
+          { "label": "整合証跡", "type": "image_upload" }
+        ]
+      }
+    },
+    "Q3": {
+      "text": "新規Signalで実現したい機能と既存Signalを流用できない理由は明確になっていますか",
+      "format": {
+        "type": "per_signal",
+        "fields": [
+          { "label": "実現したい機能", "type": "single_select", "options": ["法規対応", "不具合対応", "商品性向上", "安全性向上", "その他（自由記述）"] },
+          { "label": "機能の詳細", "type": "free_text" },
+          { "label": "既存Signalを流用できない理由", "type": "single_select_with_conditional_detail",
+            "options": [
+              { "value": "同SpecのSignal（A）が存在しない", "requires_detail": false },
+              { "value": "Aを流用すると他機能に影響を及ぼす", "requires_detail": true },
+              { "value": "Aが別PDUで適用予定機種に既に流れている", "requires_detail": true }
+            ],
+            "detail_label": "補足" }
+        ]
+      }
+    },
+    "Q4": {
+      "text": "既存Signal変更で実現したい機能は明確になっていますか",
+      "format": {
+        "type": "per_signal",
+        "fields": [
+          { "label": "変更種類の詳細", "type": "free_text" },
+          { "label": "実現したい機能", "type": "single_select", "options": ["法規対応", "不具合対応", "機能配置変更（アーキ変更含む）", "商品性向上", "安全性向上", "その他（自由記述）"] },
+          { "label": "機能の詳細", "type": "free_text" }
+        ]
+      }
+    },
+    "Q5": {
+      "text": "対象Signalは必要十分な周期を設定していますか",
+      "format": {
+        "type": "per_signal",
+        "fields": [
+          { "label": "機能として必要な応答性", "type": "free_text" },
+          { "label": "応答性未達時に生じる背反（理由）", "type": "free_text" },
+          { "label": "通信遅延を考慮して必要な周期", "type": "free_text" },
+          { "label": "必要な周期の理由", "type": "free_text" },
+          { "label": "実際にアサインしたPDUの周期（必要な周期と乖離がある場合のみ）", "type": "free_text", "conditional": true },
+          { "label": "PDU周期の理由（乖離がある場合のみ）", "type": "free_text", "conditional": true }
+        ]
+      }
+    },
+    "Q6": {
+      "text": "対象Signalは必要最小限のMin/Max/Factor/Value Tableを設定していますか",
+      "format": {
+        "type": "per_signal",
+        "fields": [
+          { "label": "設定済みか", "type": "yes_no" },
+          { "label": "Signalの種類", "type": "single_select_with_conditional_detail",
+            "options": [
+              { "value": "アナログ信号", "requires_detail": true, "detail_label": "Min/Max/Factorの必要性" },
+              { "value": "非アナログ信号", "requires_detail": true, "detail_label": "各Valueで実現したい機能" }
+            ] }
+        ]
+      }
+    },
+    "Q7": {
+      "text": "Signal Nameの接頭語とTxを一致させるために、既存Signalと同じ用途・仕様の新規Signalを作成していますか",
+      "format": {
+        "fields": [
+          { "label": "回答", "type": "yes_no" },
+          { "label": "特筆事項", "type": "free_text", "optional": true }
+        ],
+        "alerts": [ { "when": "yes", "message": "Txを一致させることを目的に新規Signalを作成することは原則禁止です。既存Signalを流用の上、再申請してください。" } ]
+      }
+    },
+    "Q8": {
+      "text": "対象の新規Signalについて、同じ用途・仕様の既存Signalは存在していますか",
+      "format": {
+        "fields": [
+          { "label": "回答", "type": "yes_no" },
+          { "label": "新規作成が必要な理由", "type": "free_text", "show_when": "yes", "optional": true },
+          { "label": "特筆事項", "type": "free_text", "optional": true }
+        ],
+        "alerts": [ { "when": "yes", "message": "既存Signalと同じ用途・仕様の新規Signalを作成することは原則禁止です。新規Signal作成が必要な理由がない場合は既存Signalを流用の上、再申請してください。" } ]
+      }
+    },
+    "Q9": {
+      "text": "既存PDUを流用できない理由は明確になっていますか",
+      "format": {
+        "type": "per_pdu",
+        "fields": [
+          { "label": "流用できない理由", "type": "single_select_with_conditional_detail",
+            "options": [
+              { "value": "同SpecのPDU（B）が存在しない", "requires_detail": false },
+              { "value": "Bにアサイン可能だが、既にPDUに入っているSignalで実現したい機能に影響を及ぼす", "requires_detail": true },
+              { "value": "BのDLC拡張でアサイン可能だが、先行機種への影響が大きい", "requires_detail": true },
+              { "value": "Bにアサイン可能だが、BのDLC拡張や送受信ユニット追加時のTraffic影響よりも新規PDU作成時のTraffic影響の方が小さい", "requires_detail": true }
+            ],
+            "detail_label": "詳細" }
+        ]
+      }
+    },
+    "Q10": {
+      "text": "対象PDU内のSignalが、同一車種の別PDUにもアサインされていますか",
+      "format": {
+        "fields": [
+          { "label": "回答", "type": "yes_no" },
+          { "label": "同一車種において同一Signalを複数PDUへアサインする理由", "type": "free_text", "show_when": "yes" }
+        ]
+      }
+    },
+    "Q11": {
+      "text": "同一PDU内のSignalは、全て同じASILレベルで統一されていますか",
+      "format": {
+        "fields": [
+          { "label": "回答", "type": "yes_no" },
+          { "label": "異なるASILレベルのSignalが同一PDU内に混在しても機能上問題ないことを確認しました", "type": "checkbox", "show_when": "no" }
+        ]
+      }
+    },
+    "Q12": {
+      "text": "ASILレベルA以上が求められるSignalを追加する場合、追加先のPDUの周期は300ms以内ですか",
+      "format": {
+        "fields": [
+          { "label": "回答", "type": "yes_no" },
+          { "label": "特筆事項", "type": "free_text", "optional": true }
+        ],
+        "alerts": [ { "when": "no", "message": "ASIL A以上が求められるSignalは周期300ms以内のPDUに追加し、再申請してください。" } ]
+      }
+    },
+    "Q13": {
+      "text": "対象PDUの中にSecured I-PDUはありますか",
+      "format": {
+        "fields": [
+          { "label": "回答", "type": "yes_no" },
+          { "label": "Secured I-PDUにMAC不要Signalを追加する理由", "type": "free_text", "show_when": "yes", "optional": true },
+          { "label": "Secured I-PDUでないPDUにMACが必要なSignalを追加する理由", "type": "free_text", "show_when": "no", "optional": true }
+        ]
+      }
+    },
+    "Q14": {
+      "text": "対象PDUは必要最小限のDLCを設定していますか",
+      "format": {
+        "fields": [
+          { "label": "回答", "type": "yes_no" },
+          { "label": "必要以上のDLCを設定している理由", "type": "free_text", "show_when": "no" }
+        ]
+      }
+    },
+    "Q15": {
+      "text": "対象PDU/FrameのDLCを変更しますか",
+      "format": {
+        "fields": [
+          { "label": "回答", "type": "yes_no" },
+          { "label": "DLCを変更した理由", "type": "free_text", "show_when": "yes" }
+        ]
+      }
+    },
+    "Q16": {
+      "text": "対象PDU/FrameのCycle Timeを短くしますか",
+      "format": {
+        "fields": [
+          { "label": "回答", "type": "yes_no" },
+          { "label": "変更前のCycle Time", "type": "free_text", "show_when": "no", "inline": true },
+          { "label": "変更後のCycle Time", "type": "free_text", "show_when": "no", "inline": true },
+          { "label": "変更理由", "type": "free_text", "show_when": "no" }
+        ],
+        "alerts": [ { "when": "yes", "message": "PDU/FrameのCycle Timeを短くすることは原則禁止です。新規PDUを作成の上、再申請してください。" } ]
+      }
+    },
+    "Q17": {
+      "text": "対象PDU/FrameのTx Methodを変更しますか",
+      "format": {
+        "fields": [
+          { "label": "回答", "type": "yes_no" },
+          { "label": "変更前のTx Method", "type": "free_text", "show_when": "yes", "inline": true },
+          { "label": "変更後のTx Method", "type": "free_text", "show_when": "yes", "inline": true },
+          { "label": "変更理由", "type": "free_text", "show_when": "yes" }
+        ]
+      }
+    }
+  },
+  "Signal": {
+    "新規作成": ["Q1","Q2","Q3","Q5","Q6","Q7","Q8"],
+    "Rx追加": ["Q1","Q2","Q4"],
+    "Rx削除": ["Q1","Q2","Q4"],
+    "Tx追加": ["Q1","Q2","Q4"],
+    "Tx削除": ["Q1","Q2","Q4"],
+    "Initial Value/Factor/Min/Max変更": ["Q1","Q2","Q4","Q6"],
+    "Value Table変更": ["Q1","Q2","Q4","Q6"],
+    "Bit Length変更": ["Q1","Q2","Q4","Q6"],
+    "Signal Name変更": ["Q1","Q2","Q4"],
+    "Description変更": ["Q1","Q2","Q4"],
+    "Requirement変更": ["Q1","Q2","Q4"]
+  },
+  "PDU": {
+    "新規作成": ["Q1","Q2","Q5","Q9","Q10","Q11","Q12","Q13","Q14"],
+    "Rx追加": ["Q1","Q2"],
+    "Rx削除": ["Q1","Q2"],
+    "Tx追加": ["Q1","Q2"],
+    "Tx削除": ["Q1","Q2"],
+    "Signal追加": ["Q1","Q2","Q10","Q11","Q12","Q13","Q14","Q15"],
+    "Signal削除": ["Q1","Q2","Q10","Q11","Q12","Q13","Q14","Q15"],
+    "Bit Assign変更": ["Q1","Q2","Q14","Q15"],
+    "周期/送信方法変更": ["Q1","Q2","Q5","Q16","Q17"],
+    "PDU Name変更": ["Q1","Q2"]
+  },
+  "Frame": {
+    "新規作成": ["Q1","Q2","Q5","Q9","Q10","Q11","Q12","Q13","Q14"],
+    "Rx追加": ["Q1","Q2"],
+    "Rx削除": ["Q1","Q2"],
+    "Tx追加": ["Q1","Q2"],
+    "Tx削除": ["Q1","Q2"],
+    "Signal追加": ["Q1","Q2","Q10","Q11","Q12","Q13","Q14","Q15"],
+    "Signal削除": ["Q1","Q2","Q10","Q11","Q12","Q13","Q14","Q15"],
+    "Bit Assign変更": ["Q1","Q2","Q14","Q15"],
+    "周期/送信方法変更": ["Q1","Q2","Q5","Q16","Q17"],
+    "Frame Name変更": ["Q1","Q2"]
+  }
+}
+</script>
+
+<script>
+"use strict";
+const CHECKLIST = JSON.parse(document.getElementById("checklist-data").textContent);
+const QUESTIONS = CHECKLIST.questions;
+const TYPES = ["Signal", "PDU", "Frame"];
+const STORAGE_KEY = "if_check_results";
+
+const state = {
+  applicant: "",
+  modelVariant: "", // 機種/Varient名
+  featureName: "",  // 機能名
+  background: "",   // 申請の背景（必須）
+  worldFirst: false, // 世界初機能か（チェックボックス）
+  applicantUnit: "", // 申請者の担当ユニット（Q2の先頭で入力）
+  rules: [],        // {id, name, version, type}
+  selections: {},   // ruleId -> [changeType, ...]
+  answers: {},      // qid -> [ {label: value, ...}, ... ]  (1要素=1ブロック)
+  result: null,
+};
+let ruleSeq = 1;
+
+/* ---------- 画面遷移 ---------- */
+function show(id) {
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("active", s.id === id));
+  const mf = [state.modelVariant, state.featureName].filter(Boolean).join("_"); // 機種/Varient名_機能名（＝検定会名）
+  document.getElementById("who").textContent =
+    state.applicant ? "申請者: " + state.applicant + (mf ? "　検定会名：" + mf : "") : "";
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 1. 申請者 ---------- */
+document.getElementById("btn-start").onclick = () => {
+  const name = document.getElementById("applicant").value.trim();
+  const model = document.getElementById("model").value.trim();
+  const feature = document.getElementById("feature").value.trim();
+  const background = document.getElementById("background").value.trim();
+  const worldFirst = document.getElementById("world-first").checked;
+  const err = document.getElementById("applicant-err");
+  const missing = [];
+  if (!name) missing.push("申請者名");
+  if (!model) missing.push("機種/Varient名");
+  if (!feature) missing.push("機能名");
+  if (!background) missing.push("申請の背景");
+  if (missing.length) { err.innerHTML = missing.map(f => esc(f) + "が入力されていません").join("<br>"); return; }
+  err.textContent = "";
+  state.applicant = name;
+  state.modelVariant = model;
+  state.featureName = feature;
+  state.background = background;
+  state.worldFirst = worldFirst;
+  renderMatrix();
+  show("screen-rules");
+};
+// 世界初機能に✓すると「対面検証」の注意書きを赤字で表示
+document.getElementById("world-first").addEventListener("change", e => {
+  document.getElementById("world-first-note").style.display = e.target.checked ? "block" : "none";
+});
+
+/* ---------- 2. 規約登録 + マトリックス ---------- */
+// 規約の登録は Excel取込のみ（手動追加・コピー・削除UIは廃止）。
+function toggleSelection(id, ct, checked) {
+  const arr = state.selections[id];
+  const i = arr.indexOf(ct);
+  if (checked && i < 0) arr.push(ct);
+  if (!checked && i >= 0) arr.splice(i, 1);
+  hideViolationPanel();   // 選択を変えたら前回の違反表示は消す
+}
+
+function renderMatrix() {
+  hideViolationPanel();
+  const area = document.getElementById("matrix-area");
+  area.innerHTML = "";
+  if (state.rules.length === 0) {
+    area.innerHTML = '<p class="muted">まだ規約が登録されていません。</p>';
+    return;
+  }
+  TYPES.forEach(type => {
+    const rulesOfType = state.rules.filter(r => r.type === type);
+    if (rulesOfType.length === 0) return;
+    const changeTypes = Object.keys(CHECKLIST[type]);
+
+    const h = document.createElement("h3");
+    h.textContent = type + " 規約（" + rulesOfType.length + "件）";
+    area.appendChild(h);
+
+    const wrap = document.createElement("div");
+    wrap.style.overflowX = "auto";
+    const tbl = document.createElement("table");
+    tbl.className = "matrix";
+    // header
+    let head = "<tr><th class='name'>規約 (Version)</th>";
+    changeTypes.forEach(ct => head += "<th>" + esc(ct) + "</th>");
+    head += "</tr>";
+    let body = "";
+    rulesOfType.forEach(r => {
+      body += "<tr><td class='name'>" + esc(r.name) + (r.version ? " <span class='muted'>(" + esc(r.version) + ")</span>" : "") + "</td>";
+      changeTypes.forEach(ct => {
+        const checked = state.selections[r.id].includes(ct) ? "checked" : "";
+        body += "<td><input type='checkbox' data-rid='" + r.id + "' data-ct='" + esc(ct) + "' " + checked + "></td>";
+      });
+      body += "</tr>";
+    });
+    tbl.innerHTML = head + body;
+    wrap.appendChild(tbl);
+    area.appendChild(wrap);
+  });
+
+  area.querySelectorAll("input[type=checkbox]").forEach(cb => {
+    cb.onchange = () => toggleSelection(cb.dataset.rid, cb.dataset.ct, cb.checked);
+  });
+}
+
+/* ---------- Excel取込（規約名・Version を自動抽出 / 外部ライブラリ不要） ---------- */
+// .xlsx は ZIP（格納 or raw deflate）＋ XML。ブラウザ標準の DecompressionStream / DOMParser のみで解析する。
+const XLSX_NAME_HEADERS = { Signal: "Signal Name", PDU: "PDU Name", Frame: "Frame Name" };
+
+function colIndexFromRef(ref) {            // セル参照→0始まり列番号。標準"B3"と本テンプレ独自"2:1"(列:行)の両対応
+  ref = String(ref || "");
+  let m = /^(\d+):\d+$/.exec(ref);         // 独自形式 "列:行"
+  if (m) return parseInt(m[1], 10) - 1;
+  m = /^([A-Za-z]+)\d*$/.exec(ref);        // 標準 A1 形式
+  if (!m) return -1;
+  let n = 0;
+  for (const ch of m[1].toUpperCase()) n = n * 26 + (ch.charCodeAt(0) - 64);
+  return n - 1;
+}
+
+async function inflateRaw(bytes) {         // raw deflate を展開
+  const ds = new DecompressionStream("deflate-raw");
+  const w = ds.writable.getWriter();
+  w.write(bytes); w.close();
+  const ab = await new Response(ds.readable).arrayBuffer();
+  return new Uint8Array(ab);
+}
+
+function readZipDir(buf) {                  // ZIP の中央ディレクトリを読み、ファイル名→位置を得る
+  const bytes = new Uint8Array(buf);
+  const dv = new DataView(buf);
+  let eocd = -1;
+  for (let i = bytes.length - 22; i >= 0; i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error("ZIP形式ではありません");
+  const count = dv.getUint16(eocd + 10, true);
+  let p = dv.getUint32(eocd + 16, true);
+  const files = {};
+  const dec = new TextDecoder();
+  for (let n = 0; n < count; n++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true);
+    const compSize = dv.getUint32(p + 20, true);
+    const fnLen = dv.getUint16(p + 28, true);
+    const extraLen = dv.getUint16(p + 30, true);
+    const commentLen = dv.getUint16(p + 32, true);
+    const lhOffset = dv.getUint32(p + 42, true);
+    const name = dec.decode(bytes.subarray(p + 46, p + 46 + fnLen));
+    files[name] = { method, compSize, lhOffset };
+    p += 46 + fnLen + extraLen + commentLen;
+  }
+  return { bytes, dv, files };
+}
+
+async function zipReadText(zip, name) {    // ZIP内エントリを文字列で取り出す
+  const f = zip.files[name];
+  if (!f) return null;
+  const lh = f.lhOffset;
+  const fnLen = zip.dv.getUint16(lh + 26, true);
+  const extraLen = zip.dv.getUint16(lh + 28, true);
+  const start = lh + 30 + fnLen + extraLen;
+  const comp = zip.bytes.subarray(start, start + f.compSize);
+  let out;
+  if (f.method === 0) out = comp;          // 無圧縮
+  else if (f.method === 8) out = await inflateRaw(comp); // deflate
+  else throw new Error("非対応の圧縮方式: " + f.method);
+  return new TextDecoder().decode(out);
+}
+
+// .xlsx -> { sheetName, rows: string[][] }（先頭シート）
+async function parseXlsxFirstSheet(buf) {
+  const zip = readZipDir(buf);
+  const parser = new DOMParser();
+  const gt = (el, n) => el.getElementsByTagNameNS("*", n); // 名前空間/プレフィックス（x:等）非依存で取得
+
+  const shared = [];                        // 共有文字列テーブル（無いブックもある＝インライン格納）
+  const ssXml = await zipReadText(zip, "xl/sharedStrings.xml");
+  if (ssXml) {
+    const doc = parser.parseFromString(ssXml, "application/xml");
+    for (const si of gt(doc, "si")) {
+      let s = "";
+      for (const t of gt(si, "t")) s += t.textContent;
+      shared.push(s);
+    }
+  }
+
+  let sheetName = "";                        // 先頭シート名
+  const wbXml = await zipReadText(zip, "xl/workbook.xml");
+  if (wbXml) {
+    const wb = parser.parseFromString(wbXml, "application/xml");
+    const first = gt(wb, "sheet")[0];
+    if (first) sheetName = first.getAttribute("name") || "";
+  }
+
+  let sheetXml = await zipReadText(zip, "xl/worksheets/sheet1.xml");
+  if (!sheetXml) {
+    const wsName = Object.keys(zip.files).find(n => /^xl\/worksheets\/sheet.*\.xml$/i.test(n));
+    if (wsName) sheetXml = await zipReadText(zip, wsName);
+  }
+  if (!sheetXml) throw new Error("ワークシートが見つかりません");
+
+  const doc = parser.parseFromString(sheetXml, "application/xml");
+  const rows = [];
+  for (const rowEl of gt(doc, "row")) {
+    const cells = [];
+    let auto = 0;
+    for (const c of gt(rowEl, "c")) {
+      let col = c.hasAttribute("r") ? colIndexFromRef(c.getAttribute("r")) : auto;
+      if (col < 0) col = auto;
+      auto = col + 1;
+      const t = c.getAttribute("t");
+      let val = "";
+      const vEl = gt(c, "v")[0];
+      const isEl = gt(c, "is")[0];
+      if (t === "s" && vEl) val = shared[parseInt(vEl.textContent, 10)] || ""; // 共有文字列
+      else if (isEl) { for (const tt of gt(isEl, "t")) val += tt.textContent; } // インライン文字列(is/t)
+      else if (vEl) val = vEl.textContent; // t="str"・数値・日付シリアル等は <v> に直接
+      cells[col] = val;
+    }
+    for (let i = 0; i < cells.length; i++) if (cells[i] === undefined) cells[i] = "";
+    rows.push(cells);
+  }
+  return { sheetName, rows };
+}
+
+function detectRuleType(sheetName, header) {  // シート名末尾を主、ヘッダー列を従で判定
+  const last = String(sheetName || "").trim().split(/\s+/).pop().toLowerCase();
+  if (last === "signal") return "Signal";
+  if (last === "pdu") return "PDU";
+  if (last === "frame") return "Frame";
+  const hs = header.map(h => h.toLowerCase());
+  if (hs.includes("signal name")) return "Signal";
+  if (hs.includes("pdu name")) return "PDU";
+  if (hs.includes("frame name")) return "Frame";
+  return null;
+}
+
+function findHeaderRow(rows) {                // 見出し行（先頭の数行から探す）
+  for (let i = 0; i < Math.min(rows.length, 10); i++) {
+    const h = rows[i].map(x => String(x || "").trim().toLowerCase());
+    if (h.includes("version") &&
+        (h.includes("signal name") || h.includes("pdu name") || h.includes("frame name"))) return i;
+  }
+  return 0;
+}
+
+function findColumn(header, candidates) {
+  for (const cand of candidates) {
+    const i = header.findIndex(h => h.toLowerCase() === cand.toLowerCase());
+    if (i >= 0) return i;
+  }
+  return -1;
+}
+
+// rows -> { type, items:[{name,version,type}] } または { error }
+function extractRulesFromRows(sheetName, rows) {
+  if (!rows.length) return { error: "シートが空です" };
+  const hr = findHeaderRow(rows);
+  const header = rows[hr].map(h => String(h || "").trim());
+  const type = detectRuleType(sheetName, header);
+  if (!type) return { error: "Signal/PDU/Frame を判定できませんでした（シート名: " + sheetName + "）" };
+  const nameCol = findColumn(header, [XLSX_NAME_HEADERS[type], "Signal Name", "PDU Name", "Frame Name"]);
+  const verCol = findColumn(header, ["Version"]);
+  if (nameCol < 0) return { error: type + " の規約名列（" + XLSX_NAME_HEADERS[type] + "）が見つかりません", type };
+  const items = [];
+  for (let i = hr + 1; i < rows.length; i++) {        // 2行目以降を全行
+    const name = String(rows[i][nameCol] || "").trim();
+    if (!name) continue;                              // 空行はスキップ
+    const version = verCol >= 0 ? String(rows[i][verCol] || "").trim() : "";
+    items.push({ name, version, type });              // 種別はファイル単位で付与（行からは抽出しない）
+  }
+  return { type, items };
+}
+
+function addImportedRules(items) {            // 重複（規約名+Version+種別）を除いて登録
+  let added = 0;
+  items.forEach(it => {
+    if (state.rules.some(r => r.name === it.name && r.version === it.version && r.type === it.type)) return;
+    const id = "r" + (ruleSeq++);
+    state.rules.push({ id, name: it.name, version: it.version, type: it.type });
+    state.selections[id] = [];
+    added++;
+  });
+  return added;
+}
+
+const xlsxInput = document.getElementById("xlsx-input");
+const xlsxBtn = document.getElementById("xlsx-btn");
+if (xlsxBtn) xlsxBtn.onclick = () => xlsxInput && xlsxInput.click(); // 隠した入力を起動（"ファイルが選択されていません"を出さない）
+
+const xlsxClear = document.getElementById("xlsx-clear");
+if (xlsxClear) xlsxClear.onclick = () => {  // 取り込んだ規約・選択をすべて破棄して登録前の状態に戻す
+  if (state.rules.length && !confirm("取り込んだ規約と選択中の変更内容をすべて削除します。よろしいですか？")) return;
+  state.rules = [];
+  state.selections = {};
+  ruleSeq = 1;
+  const st = document.getElementById("xlsx-status"); if (st) st.textContent = "";
+  document.getElementById("xlsx-err").textContent = "";
+  document.getElementById("rule-err").textContent = "";
+  renderMatrix();
+};
+
+if (xlsxInput) xlsxInput.onchange = async (e) => {
+  const files = [...e.target.files];
+  const errEl = document.getElementById("xlsx-err");
+  const statusEl = document.getElementById("xlsx-status");
+  errEl.textContent = "";
+  if (!files.length) return;
+  if (typeof DecompressionStream === "undefined" || typeof DOMParser === "undefined") {
+    errEl.textContent = "このブラウザはExcel取込に未対応です。最新の Edge / Chrome で開き直してください。";
+    return;
+  }
+  statusEl.textContent = "読み込み中…";
+  const lines = [];
+  for (const file of files) {
+    try {
+      const buf = await file.arrayBuffer();
+      const { sheetName, rows } = await parseXlsxFirstSheet(buf);
+      const res = extractRulesFromRows(sheetName, rows);
+      if (res.error) { lines.push("× " + file.name + "：" + res.error); continue; }
+      addImportedRules(res.items);
+      lines.push("✓ " + file.name + " → " + res.type + "：" + res.items.length + "件抽出");
+    } catch (ex) {
+      lines.push("× " + file.name + "：解析に失敗しました（" + ex.message + "）");
+    }
+  }
+  renderMatrix();
+  statusEl.innerHTML = lines.map(esc).join("<br>");
+  e.target.value = "";   // 同じファイルを選び直せるようにクリア
+};
+
+document.getElementById("btn-back-applicant").onclick = () => show("screen-applicant");
+
+// タイトル左の「← 戻る」（2画面目以降）
+document.getElementById("btn-back-2").onclick = () => show("screen-applicant");
+document.getElementById("btn-back-3").onclick = () => { renderMatrix(); show("screen-rules"); };
+document.getElementById("btn-back-4").onclick = () => { renderQuestions(); show("screen-questions"); };
+
+/* ---------- 変更内容の選択ルール（新規作成の同時選択制限 / PDU=Frame一致） ---------- */
+// 「新規作成」と同時に選択できる変更内容（種別ごと。新規作成自身を含む）
+const NEW_CREATE_ALLOWED = {
+  Signal: ["新規作成", "Signal Name変更"],
+  PDU:    ["新規作成", "周期/送信方法変更", "PDU Name変更"],
+  Frame:  ["新規作成", "周期/送信方法変更", "Frame Name変更"],
+};
+// PDU/Frame の一致判定用に「○○ Name変更」を同一視
+function canonChange(ct) {
+  return (ct === "PDU Name変更" || ct === "Frame Name変更") ? "Name変更" : ct;
+}
+// 選択内容のルール違反メッセージを列挙（空配列なら準拠）
+function selectionViolations() {
+  const out = [];
+  // ルールA: 「新規作成」と同時に選択できる変更内容の制限（規約ごと）
+  state.rules.forEach(r => {
+    const sel = state.selections[r.id] || [];
+    if (!sel.includes("新規作成")) return;
+    const allowed = NEW_CREATE_ALLOWED[r.type] || ["新規作成"];
+    const bad = sel.filter(ct => !allowed.includes(ct));
+    if (bad.length) {
+      const companions = allowed.filter(ct => ct !== "新規作成");
+      out.push(esc(r.name) + "（" + r.type + "）：「新規作成」と同時に選択できるのは「" +
+        companions.join("」「") + "」のみです");
+    }
+  });
+  // ルールB: PDUとFrameの変更内容は一致（PDU Name変更↔Frame Name変更は対応）
+  const pdu = state.rules.filter(r => r.type === "PDU");
+  const frame = state.rules.filter(r => r.type === "Frame");
+  if (pdu.length && frame.length) {
+    const mapOf = rules => {
+      const m = new Map();   // canon → 実ラベル（表示用）
+      rules.forEach(r => (state.selections[r.id] || []).forEach(ct => m.set(canonChange(ct), ct)));
+      return m;
+    };
+    const p = mapOf(pdu), f = mapOf(frame);
+    const onlyP = [...p.keys()].filter(k => !f.has(k)).map(k => p.get(k));
+    const onlyF = [...f.keys()].filter(k => !p.has(k)).map(k => f.get(k));
+    if (onlyP.length || onlyF.length) {
+      out.push("PDUとFrameの変更内容が一致していません。同じ変更内容を選択してください。");
+    }
+  }
+  return out;
+}
+function showViolationPanel(violations) {
+  const p = document.getElementById("rule-violation");
+  p.querySelector(".rv-msg").innerHTML =
+    "<strong>変更内容の選択ルールに準拠していません：</strong><ul>" +
+    violations.map(m => "<li>" + m + "</li>").join("") + "</ul>";
+  p.classList.remove("hidden");
+  p.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function hideViolationPanel() {
+  const p = document.getElementById("rule-violation");
+  if (p) p.classList.add("hidden");
+}
+function proceedToQuestions() {
+  hideViolationPanel();
+  renderQuestions();
+  show("screen-questions");
+}
+
+document.getElementById("btn-to-questions").onclick = () => {
+  const combos = selectedCombos();
+  if (combos.length === 0) {
+    document.getElementById("rule-err").textContent = "少なくとも1つの規約に変更種類を選択してください。";
+    return;
+  }
+  document.getElementById("rule-err").textContent = "";
+  const violations = selectionViolations();
+  if (violations.length) { showViolationPanel(violations); return; }
+  proceedToQuestions();
+};
+document.getElementById("btn-proceed-anyway").onclick = () => proceedToQuestions();   // 違反でもこのまま進む
+document.getElementById("btn-fix-selection").onclick = () => hideViolationPanel();    // 選択画面で修正
+
+/* ---------- 共通: 選択された組み合わせ・必要な質問 ---------- */
+function selectedCombos() {
+  const out = [];
+  state.rules.forEach(r => (state.selections[r.id] || []).forEach(ct => out.push({ rule: r, ct })));
+  return out;
+}
+
+function neededQuestionIds() {
+  const set = new Set();
+  selectedCombos().forEach(({ rule, ct }) => {
+    (CHECKLIST[rule.type][ct] || []).forEach(q => set.add(q));
+  });
+  return [...set].sort((a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1)));
+}
+
+function isRepeatable(q) {
+  return ["repeatable", "per_signal", "per_pdu"].includes(q.format.type);
+}
+function controllingLabel(q) {
+  const f = q.format.fields.find(x => x.type === "yes_no");
+  return f ? f.label : null;
+}
+function isPerRegulation(q) {                 // 規約ごとに答える質問（per_signal / per_pdu）
+  return q.format.type === "per_signal" || q.format.type === "per_pdu";
+}
+// この質問を要求している規約（選択された変更内容が当該質問を含む規約）を順序つきで返す
+function triggeringRules(qid) {
+  const seen = new Set(); const out = [];
+  selectedCombos().forEach(({ rule, ct }) => {
+    if (rule.type === "Frame") return;   // Frameの枠は表示しない（PDUとFrameはほぼ同義のため、PDUの回答=Frameの回答とみなし二重回答を避ける）
+    if ((CHECKLIST[rule.type][ct] || []).includes(qid) && !seen.has(rule.id)) {
+      seen.add(rule.id); out.push(rule);
+    }
+  });
+  return out;
+}
+// per_signal/per_pdu のブロックを「該当規約ごと（自動・規約名ラベル）＋手動追加分」で再構成
+function reconcileBlocks(qid) {
+  const existing = state.answers[qid] || [];
+  const byRule = {};
+  existing.forEach(b => { if (b.__ruleId) byRule[b.__ruleId] = b; });
+  const manual = existing.filter(b => !b.__ruleId);
+  const auto = triggeringRules(qid).map(r => {
+    const b = byRule[r.id] || {};
+    b.__ruleId = r.id;
+    b.__label = r.name;
+    return b;
+  });
+  state.answers[qid] = auto.concat(manual);
+}
+
+// 必須入力を含む質問か（質問文末尾の * 表示用）
+function hasRequired(q) {
+  return q.format.fields.some(f => !f.optional && !f.conditional);
+}
+
+/* ---------- 3. 質問の描画 ---------- */
+function renderQuestions() {
+  const needed = neededQuestionIds();
+  const cont = document.getElementById("questions-container");
+  cont.innerHTML = "";
+
+  needed.forEach(qid => {
+    const q = QUESTIONS[qid];
+    if (isPerRegulation(q)) {                 // 該当規約ごとにブロックを自動生成
+      if (!state.answers[qid]) state.answers[qid] = [];
+      reconcileBlocks(qid);
+      if (state.answers[qid].length === 0) state.answers[qid] = [{}]; // 該当規約が無い場合の保険
+    } else if (!state.answers[qid]) {
+      state.answers[qid] = [{}];
+    }
+
+    const card = document.createElement("div");
+    card.className = "qcard";
+    card.dataset.qid = qid;
+    const reqStar = hasRequired(q) ? " <span class='err'>*</span>" : "";
+    let html = "<div class='qtitle'>" + qid + ". " + esc(q.text) + reqStar + "</div>";
+    if (q.format.note) html += "<div class='note'>※ " + esc(q.format.note) + "</div>";
+    card.innerHTML = html;
+
+    if (qid === "Q2") {                          // 申請者の担当ユニット（Q2の先頭に1回だけ・文言の右に入力欄）
+      const u = document.createElement("div");
+      u.className = "field inline";
+      const ul = document.createElement("label"); ul.textContent = "申請者の担当ユニット：";
+      const ui = document.createElement("input"); ui.type = "text"; ui.value = state.applicantUnit || "";
+      ui.oninput = e => { state.applicantUnit = e.target.value; };
+      u.appendChild(ul); u.appendChild(ui);
+      card.appendChild(u);
+    }
+
+    const blocksHost = document.createElement("div");
+    blocksHost.className = "blocks-host";
+    card.appendChild(blocksHost);
+    cont.appendChild(card);
+
+    renderBlocks(qid, blocksHost);
+
+    if (isRepeatable(q) && !isPerRegulation(q)) {   // 規約紐づけ済みの per_signal/per_pdu は手動追加不要
+      const add = document.createElement("button");
+      add.textContent = "＋ 追加";
+      add.onclick = () => { state.answers[qid].push({}); renderBlocks(qid, blocksHost); };
+      card.appendChild(add);
+    }
+
+    if (q.format.alerts && q.format.alerts.length) {  // alert 即時表示用バナー（回答に応じて表示）
+      const al = document.createElement("div");
+      al.className = "q-alert hidden";
+      card.appendChild(al);
+      refreshConditional(qid, blocksHost);            // 復元値があれば即評価
+    }
+  });
+}
+
+function renderBlocks(qid, host) {
+  const q = QUESTIONS[qid];
+  host.innerHTML = "";
+  state.answers[qid].forEach((blk, bi) => {
+    const blockEl = document.createElement("div");
+    if (isRepeatable(q)) {
+      blockEl.className = "block";
+      const head = document.createElement("div");
+      head.className = "block-head";
+      head.innerHTML = blk.__label
+        ? "<span class='rule-label'>" + esc(blk.__label) + "</span>"
+        : "<span class='muted'>" + (isPerRegulation(q) ? "追加分" : (bi + 1) + "件目") + "</span>";
+      if (state.answers[qid].length > 1 && !isPerRegulation(q)) {  // 規約固定のブロックは削除不可
+        const rm = document.createElement("button");
+        rm.className = "danger"; rm.textContent = "削除";
+        rm.onclick = () => { state.answers[qid].splice(bi, 1); renderBlocks(qid, host); };
+        head.appendChild(rm);
+      }
+      blockEl.appendChild(head);
+    }
+    q.format.fields.forEach(f => blockEl.appendChild(renderField(qid, bi, f)));
+    host.appendChild(blockEl);
+  });
+  refreshConditional(qid, host);
+}
+
+function renderField(qid, bi, f) {
+  const wrap = document.createElement("div");
+  wrap.className = "field" + (f.inline ? " inline" : "");
+  wrap.dataset.label = f.label;
+  if (f.show_when) wrap.dataset.showWhen = f.show_when;
+  const blk = state.answers[qid][bi];
+  const cur = blk[f.label];
+
+  if (f.type === "checkbox") {
+    const id = "f_" + qid + "_" + bi;
+    wrap.innerHTML = "<label style='font-weight:400'><input type='checkbox' id='" + id + "'" +
+      (cur === true ? " checked" : "") + "> " + esc(f.label) + "</label>";
+    wrap.querySelector("input").onchange = e => { blk[f.label] = e.target.checked; };
+    return wrap;
+  }
+
+  if (f.type !== "yes_no") {                     // はい/いいえ はラベル非表示（質問文が問いを兼ねる）
+    const lab = document.createElement("label");
+    lab.innerHTML = esc(f.label) + (f.inline ? "：" : "");
+    wrap.appendChild(lab);
+  }
+
+  if (f.type === "free_text") {
+    const inp = document.createElement((f.label.length > 16 && !f.inline) ? "textarea" : "input");
+    if (inp.tagName === "INPUT") inp.type = "text";
+    if (cur) inp.value = cur;
+    inp.oninput = e => { blk[f.label] = e.target.value; };
+    wrap.appendChild(inp);
+
+  } else if (f.type === "image_upload") {
+    const inp = document.createElement("input");
+    inp.type = "file"; inp.accept = "image/*";
+    inp.onchange = e => { blk[f.label] = e.target.files.length ? e.target.files[0].name : ""; };
+    wrap.appendChild(inp);
+    if (cur) { const s = document.createElement("div"); s.className = "muted"; s.textContent = "選択済: " + cur; wrap.appendChild(s); }
+
+  } else if (f.type === "yes_no") {
+    wrap.appendChild(radioGroup(qid, bi, f, ["yes", "no"], v => v === "yes" ? "はい" : "いいえ", true));
+
+  } else if (f.type === "single_select") {
+    wrap.appendChild(radioGroup(qid, bi, f, f.options, v => v, false));
+
+  } else if (f.type === "multi_select") {
+    const opts = document.createElement("div");
+    opts.className = "opts";
+    if (!Array.isArray(blk[f.label])) blk[f.label] = Array.isArray(cur) ? cur : [];
+    f.options.forEach(o => {
+      const l = document.createElement("label");
+      const cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = blk[f.label].includes(o);
+      cb.onchange = () => {
+        const a = blk[f.label]; const i = a.indexOf(o);
+        if (cb.checked && i < 0) a.push(o); if (!cb.checked && i >= 0) a.splice(i, 1);
+      };
+      l.appendChild(cb); l.appendChild(document.createTextNode(" " + o));
+      opts.appendChild(l);
+    });
+    wrap.appendChild(opts);
+
+  } else if (f.type === "single_select_with_conditional_detail") {
+    const opts = document.createElement("div");
+    opts.className = "opts";
+    const detail = document.createElement("div");
+    detail.className = "field hidden";
+    const nm = "f_" + qid + "_" + bi + "_" + Math.abs(hash(f.label));
+    if (!cur || typeof cur !== "object") blk[f.label] = { value: "", detail: "" };
+    const showDetail = (opt) => {
+      if (opt && opt.requires_detail) {
+        detail.classList.remove("hidden");
+        const dl = opt.detail_label || f.detail_label || "詳細";
+        detail.innerHTML = "<label>" + esc(dl) + " <span class='err'>*</span></label>";
+        const di = document.createElement("input"); di.type = "text";
+        di.value = blk[f.label].detail || "";
+        di.oninput = e => { blk[f.label].detail = e.target.value; };
+        detail.appendChild(di);
+      } else { detail.classList.add("hidden"); detail.innerHTML = ""; blk[f.label].detail = ""; }
+    };
+    f.options.forEach(o => {
+      const l = document.createElement("label");
+      const rb = document.createElement("input");
+      rb.type = "radio"; rb.name = nm; rb.checked = blk[f.label].value === o.value;
+      rb.onchange = () => { blk[f.label].value = o.value; showDetail(o); };
+      l.appendChild(rb); l.appendChild(document.createTextNode(" " + o.value));
+      opts.appendChild(l);
+    });
+    wrap.appendChild(opts); wrap.appendChild(detail);
+    const selOpt = f.options.find(o => o.value === blk[f.label].value);
+    if (selOpt) showDetail(selOpt);
+
+  } else if (f.type === "year_month_day") {
+    if (!cur || typeof cur !== "object") blk[f.label] = { year: "", month: "", day: "" };
+    const v = blk[f.label];
+    const row = document.createElement("div");
+    row.className = "ymd";
+    const ysel = document.createElement("select");      // 年: 直近10年
+    ysel.appendChild(new Option("—", ""));
+    const cy = new Date().getFullYear();
+    for (let y = cy; y > cy - 10; y--) ysel.appendChild(new Option(y, y, false, String(v.year) === String(y)));
+    ysel.onchange = e => { v.year = e.target.value; };
+    const msel = document.createElement("select");      // 月: 1〜12
+    msel.appendChild(new Option("—", ""));
+    for (let m = 1; m <= 12; m++) msel.appendChild(new Option(m, m, false, String(v.month) === String(m)));
+    msel.onchange = e => { v.month = e.target.value; };
+    const dinp = document.createElement("input");        // 日: 自由記述
+    dinp.type = "text"; dinp.value = v.day || ""; dinp.size = 4;
+    dinp.oninput = e => { v.day = e.target.value; };
+    row.appendChild(ysel); row.appendChild(document.createTextNode("年 "));
+    row.appendChild(msel); row.appendChild(document.createTextNode("月 "));
+    row.appendChild(dinp); row.appendChild(document.createTextNode("日"));
+    wrap.appendChild(row);
+  }
+  return wrap;
+}
+
+function radioGroup(qid, bi, f, values, labelFn, isYesNo) {
+  const blk = state.answers[qid][bi];
+  const opts = document.createElement("div");
+  opts.className = "opts";
+  const nm = "f_" + qid + "_" + bi + "_" + Math.abs(hash(f.label));
+  values.forEach(v => {
+    const l = document.createElement("label");
+    const rb = document.createElement("input");
+    rb.type = "radio"; rb.name = nm; rb.checked = blk[f.label] === v;
+    rb.onchange = () => {
+      blk[f.label] = v;
+      if (isYesNo) {
+        const host = document.querySelector(".qcard[data-qid='" + qid + "'] .blocks-host");
+        if (host) refreshConditional(qid, host);
+      }
+    };
+    l.appendChild(rb); l.appendChild(document.createTextNode(" " + labelFn(v)));
+    opts.appendChild(l);
+  });
+  return opts;
+}
+
+// show_when フィールドの表示/非表示を制御（非繰り返し質問のみ）
+function refreshConditional(qid, host) {
+  const q = QUESTIONS[qid];
+  const ctrl = controllingLabel(q);
+  if (!ctrl) return;
+  const val = state.answers[qid][0][ctrl];
+  host.querySelectorAll(".field[data-show-when]").forEach(el => {
+    el.classList.toggle("hidden", el.dataset.showWhen !== val);
+  });
+  const card = host.closest(".qcard");          // alert 即時表示（該当回答を選んだ瞬間に警告）
+  const al = card && card.querySelector(".q-alert");
+  if (al) {
+    const hit = (q.format.alerts || []).find(a => a.when === val);
+    if (hit) { al.textContent = "⚠ " + hit.message; al.classList.remove("hidden"); }
+    else { al.textContent = ""; al.classList.add("hidden"); }
+  }
+}
+
+document.getElementById("btn-back-rules").onclick = () => { renderMatrix(); show("screen-rules"); };
+
+/* ---------- 判定（ルールベース） ---------- */
+function isFieldRequired(q, f, blk) {
+  if (f.optional || f.conditional) return false;
+  if (f.show_when) {
+    const ctrl = controllingLabel(q);
+    return blk[ctrl] === f.show_when;
+  }
+  return true;
+}
+
+function isFilled(f, val) {
+  if (f.type === "multi_select") return Array.isArray(val) && val.length > 0;
+  if (f.type === "checkbox") return val === true;
+  if (f.type === "year_month_day") return !!(val && val.year && val.month && String(val.day || "").trim());
+  if (f.type === "single_select_with_conditional_detail") {
+    if (!val || !val.value) return false;
+    const opt = (f.options || []).find(o => o.value === val.value);
+    if (opt && opt.requires_detail) return !!(val.detail && val.detail.trim());
+    return true;
+  }
+  return val != null && String(val).trim() !== "";
+}
+
+function judge() {
+  const ng = [];
+  if (neededQuestionIds().includes("Q2") && !String(state.applicantUnit || "").trim()) {
+    ng.push("Q2「申請者の担当ユニット」が未記入");
+  }
+  neededQuestionIds().forEach(qid => {
+    const q = QUESTIONS[qid];
+    const blocks = state.answers[qid] || [{}];
+    const ctrl = controllingLabel(q);
+
+    if (q.format.alerts && ctrl) {
+      const cv = blocks[0][ctrl];
+      q.format.alerts.forEach(al => { if (cv === al.when) ng.push(qid + ": " + al.message); });
+    }
+    blocks.forEach((blk, bi) => {
+      q.format.fields.forEach(f => {
+        if (!isFieldRequired(q, f, blk)) return;
+        if (!isFilled(f, blk[f.label])) {
+          const suffix = blk.__label ? "（" + blk.__label + "）" : (blocks.length > 1 ? "（" + (bi + 1) + "件目）" : "");
+          ng.push(qid + "「" + f.label + "」が未記入" + suffix);
+        }
+      });
+    });
+  });
+
+  const now = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  state.result = {
+    applicant: state.applicant,
+    modelVariant: state.modelVariant,
+    featureName: state.featureName,
+    background: state.background,
+    worldFirst: state.worldFirst,
+    appliedAt: now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) +
+      " " + pad(now.getHours()) + ":" + pad(now.getMinutes()),
+    status: ng.length === 0 ? "OK" : "NG",
+    ngItems: ng,
+    rules: state.rules.map(r => ({ name: r.name, version: r.version, type: r.type, changes: state.selections[r.id] })),
+  };
+  saveLocal(state.result);
+  renderResult();
+  show("screen-result");
+}
+document.getElementById("btn-judge").onclick = judge;
+
+/* ---------- 4. 結果 ---------- */
+function renderResult() {
+  const r = state.result;
+  const st = document.getElementById("result-status");
+  st.className = "result-status " + (r.status === "OK" ? "ok" : "ng");
+  st.textContent = r.status === "OK" ? "判定: OK — すべての確認項目を満たしています" : "判定: NG — 要修正項目があります";
+  document.getElementById("res-applicant").textContent = r.applicant;
+  document.getElementById("res-model").textContent = r.modelVariant || "";
+  document.getElementById("res-feature").textContent = r.featureName || "";
+  document.getElementById("res-worldfirst").textContent = r.worldFirst ? "はい" : "いいえ";
+  document.getElementById("res-background").textContent = r.background || "";
+  document.getElementById("res-date").textContent = r.appliedAt;
+  const area = document.getElementById("res-ng-area");
+  if (r.status === "NG") {
+    let html = "<h3>修正が必要な項目（" + r.ngItems.length + "件）</h3><ul class='ng-list'>";
+    r.ngItems.forEach(it => html += "<li>" + esc(it) + "</li>");
+    html += "</ul>";
+    area.innerHTML = html;
+  } else {
+    area.innerHTML = "";
+  }
+}
+
+document.getElementById("btn-fix").onclick = () => { renderQuestions(); show("screen-questions"); };
+document.getElementById("btn-restart").onclick = () => {
+  state.applicant = ""; state.modelVariant = ""; state.featureName = ""; state.background = ""; state.worldFirst = false; state.applicantUnit = ""; state.rules = []; state.selections = {}; state.answers = {}; state.result = null;
+  document.getElementById("applicant").value = "";
+  document.getElementById("model").value = "";
+  document.getElementById("feature").value = "";
+  document.getElementById("background").value = "";
+  document.getElementById("world-first").checked = false;
+  document.getElementById("world-first-note").style.display = "none";
+  show("screen-applicant");
+};
+document.getElementById("btn-download").onclick = () => {
+  downloadJson(buildExport(), exportFileName());
+};
+
+/* ---------- 回答の書き出し（Claude入力用） ---------- */
+// 自己記述的JSON: 質問文・項目ラベル・規約名つきで回答を出力（人もClaudeも読める構造化データ）
+function buildExport() {
+  const out = {
+    _type: "if-check-answers",
+    _version: 1,
+    applicant: state.applicant,
+    modelVariant: state.modelVariant,
+    featureName: state.featureName,
+    background: state.background,
+    worldFirst: state.worldFirst,
+    applicantUnit: state.applicantUnit,
+    rules: state.rules.map(r => ({
+      id: r.id, name: r.name, version: r.version, type: r.type,
+      changes: (state.selections[r.id] || []).slice()
+    })),
+    answers: {}
+  };
+  if (state.result) {                                // 判定済みなら結果も含める
+    out.appliedAt = state.result.appliedAt;
+    out.status = state.result.status;
+    out.ngItems = state.result.ngItems;
+  }
+  neededQuestionIds().forEach(qid => {
+    const q = QUESTIONS[qid];
+    const blocks = (state.answers[qid] || []).map(b => {
+      const values = {};
+      Object.keys(b).forEach(k => { if (k !== "__ruleId" && k !== "__label") values[k] = b[k]; });
+      const block = { values };
+      if (b.__ruleId) { block.rule = b.__ruleId; block.ruleName = b.__label || ""; } // per_signal/per_pdu の規約紐づけ
+      return block;
+    });
+    out.answers[qid] = { question: q.text, blocks };
+  });
+  return out;
+}
+
+function exportFileName() {
+  const parts = [state.applicant, state.modelVariant, state.featureName].filter(Boolean).join("_");
+  return "if_check_" + (parts || "answers") + ".json";
+}
+
+function downloadJson(obj, fname) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = fname;
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+/* ---------- localStorage（手元保存） ---------- */
+function saveLocal(rec) {
+  try {
+    const list = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    list.push(rec);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  } catch (e) { /* localStorage 不可環境では握りつぶす */ }
+}
+
+/* ---------- utils ---------- */
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
+</script>
+</body>
+</html>
